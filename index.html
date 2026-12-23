@@ -130,6 +130,17 @@
     font-size:.75rem;padding:6px 12px;border-radius:999px;color:#f0dcc0;
     border:1px solid rgba(200,161,90,.38);background:rgba(255,255,255,.04);
   }
+  .demo-badge{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+    font-size:.78rem;font-weight:800;letter-spacing:.01em;
+    padding:8px 15px;border-radius:999px;color:#2b1a12;
+    background:linear-gradient(180deg,#e8cd94,var(--gold));
+    border:1px solid #b98f47;box-shadow:0 8px 20px -14px rgba(0,0,0,.9);
+  }
+  .demo-badge::before{
+    content:"!";display:grid;place-items:center;width:16px;height:16px;border-radius:50%;
+    background:#2b1a12;color:var(--gold);font-size:.68rem;font-weight:900;line-height:1;
+  }
   .hero-art{position:relative;justify-self:center;width:min(320px,74vw);aspect-ratio:1}
   .hero-art .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(200,161,90,.35)}
   .hero-art .ring:nth-child(2){inset:16%;border-style:dashed;border-color:rgba(200,161,90,.22)}
@@ -404,6 +415,7 @@
           <span>واي فاي مجاني</span>
           <span>الأكل والحلويات من مطبخنا</span>
         </div>
+        <p class="demo-badge" role="note">بيانات تجريبية · مشروع دراسي</p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="ring"></div><div class="ring"></div><div class="ring"></div>
@@ -917,7 +929,7 @@ function currentStatus(){
   const hasWa = !isFake(SITE.whatsapp);
 
   if (hasWa) add("https://wa.me/" + SITE.whatsapp, "اطلب على واتساب", icoWa);
-  if (SITE.phone) add("tel:" + SITE.phone, "اتصل بينا", icoPhone);
+  if (!isFake(SITE.phone)) add("tel:" + SITE.phone, "اتصل بينا", icoPhone);
   if (SITE.mapsUrl) add(SITE.mapsUrl, "اللوكيشن على الخريطة", icoPin);
   if (SITE.instagram) add(SITE.instagram, "إنستجرام", icoInsta);
 
